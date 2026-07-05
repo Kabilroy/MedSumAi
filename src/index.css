@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Default Theme (Modern Dark Slate Workstation) */
+  --bg-app: #060913;
+  --bg-panel: rgba(13, 20, 38, 0.75);
+  --border-panel: rgba(255, 255, 255, 0.07);
+  --border-focus: #38bdf8;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  
+  --primary: #38bdf8;
+  --primary-hover: #0ea5e9;
+  --primary-glow: rgba(56, 189, 248, 0.12);
+  
+  --secondary: #12192c;
+  --secondary-hover: #1e293b;
+  
+  /* Status Colors */
+  --color-normal: #10b981;
+  --color-high: #f59e0b;
+  --color-low: #3b82f6;
+  --color-critical: #ef4444;
+  --color-unclear: #a855f7;
+
+  /* Shadows */
+  --shadow-glow: 0 0 22px rgba(56, 189, 248, 0.25);
+}
+
+/* -------------------------------------------------- */
+/* 1. SIMPLE MINIMALIST DESIGN STYLE                  */
+/* -------------------------------------------------- */
+body.theme-simple {
+  --bg-app: #f8fafc;
+  --bg-panel: #ffffff;
+  --border-panel: #e2e8f0;
+  --border-focus: #0f172a;
+  
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  
+  --primary: #0f172a;
+  --primary-hover: #1e293b;
+  --primary-glow: rgba(15, 23, 42, 0.05);
+  
+  --secondary: #f1f5f9;
+  --secondary-hover: #e2e8f0;
+  
+  --color-normal: #059669;
+  --color-high: #d97706;
+  --color-low: #2563eb;
+  --color-critical: #dc2626;
+  --color-unclear: #7c3aed;
+  
+  --shadow-glow: 0 4px 12px rgba(0, 0, 0, 0.03);
+
+  background-color: var(--bg-app);
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(15, 23, 42, 0.015) 0px, transparent 50%),
+    radial-gradient(at 90% 90%, rgba(15, 23, 42, 0.02) 0px, transparent 50%);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* -------------------------------------------------- */
+/* 2. RGB HIGH-TECH CYBER DESIGN STYLE               */
+/* -------------------------------------------------- */
+body.theme-rgb {
+  --bg-app: #03010a;
+  --bg-panel: rgba(10, 6, 22, 0.85);
+  --border-panel: rgba(0, 242, 254, 0.14);
+  --border-focus: #ff007f;
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #c7d2fe;
+  --text-muted: #818cf8;
+  
+  --primary: #00f2fe;
+  --primary-hover: #38bdf8;
+  --primary-glow: rgba(0, 242, 254, 0.15);
+  
+  --secondary: #120e2e;
+  --secondary-hover: #1e1b4b;
+  
+  --color-normal: #00ff87;
+  --color-high: #ffdd00;
+  --color-low: #00f2fe;
+  --color-critical: #ff007f;
+  --color-unclear: #d946ef;
+  
+  --shadow-glow: 0 0 30px rgba(0, 242, 254, 0.25);
+
+  background-color: var(--bg-app);
+  background-image: 
+    radial-gradient(at 20% 20%, rgba(255, 0, 127, 0.06) 0px, transparent 40%),
+    radial-gradient(at 80% 80%, rgba(0, 242, 254, 0.07) 0px, transparent 40%),
+    radial-gradient(at 50% 50%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* -------------------------------------------------- */
+/* 3. CORE DESIGN BLOCKS                              */
+/* -------------------------------------------------- */
+
+/* Glassmorphic Panel styling */
+.glass-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-panel);
+  box-shadow: var(--shadow-glow);
+  transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.theme-simple .glass-panel {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.theme-rgb .glass-panel {
+  background: rgba(10, 6, 22, 0.82);
+  border-color: rgba(0, 242, 254, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* Animated RGB Border */
+.rgb-border-wrapper {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.theme-rgb .rgb-border-wrapper::before {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  left: -1.5px;
+  right: -1.5px;
+  bottom: -1.5px;
+  background: linear-gradient(45deg, #ff007f, #00f2fe, #7000ff, #00ff87, #ff007f);
+  background-size: 300% 300%;
+  border-radius: 13.5px;
+  z-index: -1;
+  animation: rgb-gradient-animation 5s linear infinite;
+  opacity: 0.85;
+}
+
+.theme-rgb .rgb-border-wrapper:hover::before {
+  filter: blur(4px);
+  opacity: 1;
+}
+
+.theme-simple .rgb-border-wrapper::before {
+  content: none;
+}
+
+@keyframes rgb-gradient-animation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Glow Animation */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 242, 254, 0.15); }
+  50% { box-shadow: 0 0 25px rgba(0, 242, 254, 0.35); }
+}
+
+.theme-rgb .glow-btn {
+  animation: pulse-glow 3s infinite;
+}
+
+/* Critical Value Alarm pulse */
+@keyframes pulse-critical {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.critical-badge {
+  animation: pulse-critical 2s infinite;
+}
+
+/* Form switch controls custom styling */
+.switch-slider {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* -------------------------------------------------- */
+/* 4. MARKDOWN / HTML PARSER STYLE OVERRIDES          */
+/* -------------------------------------------------- */
+.medsum-markdown h2 {
+  font-family: "Outfit", sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-panel);
+  color: var(--primary);
+}
+
+.medsum-markdown p {
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.medsum-markdown ul {
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.medsum-markdown li {
+  margin-bottom: 0.25rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.medsum-markdown strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------- */
+/* 5. LAB TEST RESULTS CARDS                          */
+/* -------------------------------------------------- */
+.medsum-flag-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  background: var(--secondary);
+  border: 1px solid var(--border-panel);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  transition: all 0.15s ease;
+}
+
+.medsum-flag-item:hover {
+  background: var(--secondary-hover);
+  border-color: var(--primary);
+}
+
+.medsum-flag-name {
+  font-weight: 600;
+  font-family: "Outfit", sans-serif;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.medsum-flag-val-col {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.medsum-flag-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.825rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.medsum-flag-range {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Tooltips */
+.glossarized-term {
+  border-bottom: 1px dashed var(--primary);
+  cursor: help;
+  color: var(--primary);
+  font-weight: 500;
+  padding-bottom: 1px;
+}
+
+.glossarized-term:hover {
+  background: var(--primary-glow);
+}
+
+.medsum-disclaimer-box {
+  background: rgba(239, 68, 68, 0.04);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  color: var(--text-secondary);
+  padding: 0.85rem;
+  border-radius: 8px;
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.medsum-disclaimer-box strong {
+  color: var(--color-critical);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+/* Interactive elements support */
+input::placeholder, textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.8;
+}
+
+.theme-simple input, .theme-simple textarea, .theme-simple select {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.theme-simple input:focus, .theme-simple textarea:focus, .theme-simple select:focus {
+  border-color: #0f172a;
+  background-color: #ffffff;
+}
+
+.theme-rgb input, .theme-rgb textarea, .theme-rgb select {
+  background-color: #0c081d;
+  border-color: rgba(0, 242, 254, 0.16);
+  color: #f1f5f9;
+}
+
+.theme-rgb input:focus, .theme-rgb textarea:focus, .theme-rgb select:focus {
+  border-color: #ff007f;
+  background-color: #120c2a;
+}

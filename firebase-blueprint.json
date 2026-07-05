@@ -1,0 +1,29 @@
+{
+  "collections": {
+    "users": {
+      "description": "User profile records containing display name and system preferences",
+      "documentSchema": {
+        "uid": "string",
+        "email": "string",
+        "displayName": "string",
+        "createdAt": "timestamp"
+      }
+    },
+    "saved_reports": {
+      "description": "User saved medical reports, summaries, and trend data",
+      "documentSchema": {
+        "id": "string",
+        "userId": "string",
+        "name": "string",
+        "reportText": "string",
+        "activeMode": "string",
+        "summarizeResult": "string | null",
+        "extractResult": "object | null",
+        "trendResultText": "string | null",
+        "trendTimeline": "array | null",
+        "trendTestName": "string | null",
+        "createdAt": "timestamp"
+      }
+    }
+  }
+}
